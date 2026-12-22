@@ -28,9 +28,9 @@ node promo.js                  # 10초 홍보 영상 → tools/out/promo.mp4
 
 화면을 고친 뒤에는 `render-scenes.js`로 네 배경 × 네 시간대를 확인하는 것이 좋습니다(특히 아침처럼 밝은 장면은 하얗게 날아가기 쉬움).
 
-## 배포 (GitHub Pages)
+## 배포 (Cloudflare + GitHub Pages)
 
-`main`에 푸시하면 https://bgm5768.github.io/rain-keys/ 에 1~2분 뒤 반영됩니다(브랜치 루트, `.nojekyll`). 빌드가 '빌드 중'에서 멈추면 새로 요청하세요:
+`main`에 푸시하면 Cloudflare가 https://rain-keys.bgmera.com 에 배포합니다(`wrangler.jsonc`, 올릴 파일은 `.assetsignore`). 예전 주소 https://bgm5768.github.io/rain-keys/ 에도 1~2분 뒤 반영됩니다(브랜치 루트, `.nojekyll`). 빌드가 '빌드 중'에서 멈추면 새로 요청하세요:
 
 ```bash
 gh api -X POST repos/bgm5768/rain-keys/pages/builds

@@ -1,6 +1,6 @@
 # Rain Keys · 빗방울 건반
 
-**https://bgm5768.github.io/rain-keys/**
+**https://rain-keys.bgmera.com** (예전 주소: https://bgm5768.github.io/rain-keys/)
 
 기기에서 나오는 소리(유튜브, 멜론, 직접 치는 피아노…)를 실시간으로 듣고, **음 높이 = 건반 위치, 박자 = 물에 닿는 순간**으로 빗방울을 떨어뜨리는 웹앱입니다. 소리를 재생하지 않고 분석만 합니다.
 

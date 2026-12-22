@@ -1,6 +1,6 @@
 # Rain Keys
 
-소리를 듣고 음 높이·박자대로 빗방울을 떨어뜨리는 실사풍 웹앱. 앱 전체가 `index.html` 한 파일(빌드 없음), GitHub Pages(`main` 루트)로 배포.
+소리를 듣고 음 높이·박자대로 빗방울을 떨어뜨리는 실사풍 웹앱. 앱 전체가 `index.html` 한 파일(빌드 없음), Cloudflare(rain-keys.bgmera.com)와 GitHub Pages(`main` 루트)로 배포.
 
 ## 먼저 읽을 것
 
