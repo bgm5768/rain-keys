@@ -12,7 +12,8 @@
     "saver": "electron . --saver",
     "build:scr": "cd native/win-scr && go build -trimpath -ldflags \"-H=windowsgui -s -w\" -o bin/RainKeys.scr .",
     "dist": "npm run build:scr && electron-builder --win nsis",
-    "dist:dir": "npm run build:scr && electron-builder --win dir"
+    "dist:dir": "npm run build:scr && electron-builder --win dir",
+    "release": "npm run build:scr && electron-builder --win nsis --publish always"
   },
   "build": {
     "appId": "io.github.bgm5768.rainkeys",
@@ -45,11 +46,20 @@
     "nsis": {
       "oneClick": true,
       "perMachine": false,
-      "artifactName": "RainKeys-Setup-${version}.${ext}"
+      "artifactName": "RainKeys-Setup.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "bgm5768",
+      "repo": "rain-keys",
+      "releaseType": "release"
     }
   },
   "devDependencies": {
     "electron": "^45.1.0",
     "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }

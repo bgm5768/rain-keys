@@ -1,0 +1,33 @@
+name: Desktop release
+
+# desktop/package.json의 version을 올리고 같은 번호의 태그(v0.1.1)를 푸시하면 설치 파일을 만들어 릴리스에 올림.
+# 설치된 앱은 그 릴리스를 보고 스스로 업데이트함.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: desktop/native/win-scr/go.mod
+          cache: false
+      - name: Tag matches the app version
+        shell: bash
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: npm ci
+      - run: npm run release
+        env:
+          GH_TOKEN: ${{ github.token }}

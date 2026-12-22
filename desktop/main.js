@@ -16,6 +16,7 @@ function parseMode(argv) {
   return 'app';
 }
 const mode = parseMode(process.argv);
+let newVersion = '';   // 받아 둔 새 버전
 
 const WEB = app.isPackaged ? path.join(process.resourcesPath, 'web', 'index.html') : path.join(__dirname, '..', 'index.html');
 const SCR = app.isPackaged ? path.join(process.resourcesPath, 'RainKeys.scr') : path.join(__dirname, 'native', 'win-scr', 'bin', 'RainKeys.scr');
@@ -45,6 +46,23 @@ function openApp() {
   const w = new BrowserWindow({ width: 1280, height: 800, title: 'Rain Keys', backgroundColor: '#070a18', autoHideMenuBar: true, webPreferences });
   w.loadFile(WEB);
   startAudio(w);
+}
+
+// 켤 때와 6시간마다 새 버전을 찾아 저절로 받아 두고, 준비되면 화면 위에 버튼을 띄움(preload.js).
+// 누르지 않아도 앱을 끌 때 설치됨
+function keepUpdated() {
+  if (!app.isPackaged && !process.env.RK_UPDATE_TEST) return;
+  const { autoUpdater } = require('electron-updater');
+  autoUpdater.forceDevUpdateConfig = !app.isPackaged;
+  autoUpdater.on('error', e => console.error('업데이트:', e.message));
+  autoUpdater.on('update-downloaded', info => {
+    newVersion = info.version;
+    for (const w of BrowserWindow.getAllWindows()) w.webContents.send('rk:update', newVersion);
+  });
+  ipcMain.on('rk:restart', () => autoUpdater.quitAndInstall(true, true));
+  const check = () => autoUpdater.checkForUpdates().catch(() => {});   // 오류는 위에서 적음
+  check();
+  setInterval(check, 6 * 3600 * 1000);
 }
 
 // 모니터마다 전체화면 창: 주 모니터에 바다, 나머지는 검은 화면(GPU를 아낌)
@@ -79,7 +97,7 @@ function installSaver() {
   }));
 }
 
-ipcMain.on('rk:info', e => { e.returnValue = { mode, canInstallSaver: process.platform === 'win32' && mode === 'app' }; });
+ipcMain.on('rk:info', e => { e.returnValue = { mode, canInstallSaver: process.platform === 'win32' && mode === 'app', newVersion }; });
 ipcMain.on('rk:quit', () => { if (mode === 'saver') app.quit(); });
 ipcMain.handle('rk:install-saver', installSaver);
 
@@ -93,7 +111,7 @@ if (mode === 'preview') {
   app.quit();
 } else {
   app.on('second-instance', () => { const w = BrowserWindow.getAllWindows()[0]; if (w) { if (w.isMinimized()) w.restore(); w.focus(); } });
-  app.whenReady().then(() => { allowLoopback(); openApp(); });
+  app.whenReady().then(() => { allowLoopback(); openApp(); keepUpdated(); });
 }
 app.on('window-all-closed', () => app.quit());
 
