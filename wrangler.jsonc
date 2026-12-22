@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // rain-keys.bgmera.com. main에 푸시하면 Cloudflare(Workers Builds)가 배포. 올릴 파일은 .assetsignore가 고름
+  "name": "rain-keys",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." },
+  "routes": [{ "pattern": "rain-keys.bgmera.com", "custom_domain": true }]
+}
